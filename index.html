@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaveYourTime — Transforme Preços em Horas de Vida</title>
+  <meta name="description" content="SaveYourTime: Plataforma mobile de gestão financeira comportamental que traduz preços em horas de trabalho, freia compras por impulso e elimina assinaturas invisíveis." />
+  <style>
+    :root {
+      --bg-main: #070b14;
+      --bg-sec: #0b1120;
+      --bg-card: #131c31;
+      --text-white: #f8fafc;
+      --text-muted: #94a3b8;
+      --cyan: #38bdf8;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --border: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+    }
+
+    .logo-row span {
+      color: var(--cyan);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-white);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15.5px;
+      padding: 13px 26px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--bg-card);
+      color: var(--text-white);
+      font-weight: 700;
+      font-size: 15.5px;
+      padding: 13px 26px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      background: #182440;
+    }
+
+    .hero {
+      padding: 84px 0 72px;
+      background: radial-gradient(circle at 80% 20%, rgba(16, 185, 129, 0.11), transparent 45%),
+                  radial-gradient(circle at 15% 80%, rgba(56, 189, 248, 0.11), transparent 45%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      color: var(--emerald);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 50px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -1.2px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .cyan { color: var(--cyan); }
+    .hero h1 .emerald { color: var(--emerald); }
+
+    .hero p.lead {
+      font-size: 19px;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--text-white);
+    }
+
+    .stat-item span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .simulator-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 30px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .simulator-card h3 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .simulator-card p.sim-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #293856;
+      background: #0b1120;
+      color: var(--text-white);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .sim-result {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      text-align: center;
+    }
+
+    .sim-result .hours-big {
+      font-size: 34px;
+      font-weight: 800;
+      color: var(--cyan);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .sim-result .days-sub {
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+
+    section.block {
+      padding: 76px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 48px;
+    }
+
+    .section-head h2 {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 17.5px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .feat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 30px;
+    }
+
+    .feat-card.c-cyan { border-top: 3px solid var(--cyan); }
+    .feat-card.c-amber { border-top: 3px solid var(--amber); }
+    .feat-card.c-rose { border-top: 3px solid var(--rose); }
+    .feat-card.c-emerald { border-top: 3px solid var(--emerald); }
+
+    .feat-tag {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--cyan);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .feat-card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .feat-card p {
+      color: var(--text-muted);
+      font-size: 15.5px;
+    }
+
+    .video-wrapper {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-aspect {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #05080f;
+    }
+
+    .video-aspect iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .download-banner {
+      background: linear-gradient(135deg, #111c35, #0f292a);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      border-radius: 26px;
+      padding: 48px 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .download-banner h2 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .download-banner p {
+      color: #cbd5e1;
+      font-size: 17px;
+      max-width: 620px;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+    }
+
+    .member-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .member-card h4 {
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    .member-card span {
+      display: block;
+      font-size: 13px;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+
+    .member-card p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .download-banner { flex-direction: column; text-align: center; padding: 34px 24px; }
+      .nav-links { display: none; }
+      .hero h1 { font-size: 38px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <a href="#" class="logo-row">
+        <svg width="36" height="36" viewBox="0 0 88 88" fill="none">
+          <path d="M44 6L74 18V42C74 61.5 61.2 76.8 44 82C26.8 76.8 14 61.5 14 42V18L44 6Z" fill="#111C35" stroke="#38BDF8" stroke-width="4"/>
+          <circle cx="44" cy="43" r="18" stroke="#38BDF8" stroke-width="3.5"/>
+          <path d="M44 33V43L50 47" stroke="#F8FAFC" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M54 54L60 60L72 46" stroke="#10B981" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>save<span>your</span>time</div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#funcionalidades">Funcionalidades</a>
+        <a href="#video">Vídeo Pitch</a>
+        <a href="#download">Baixar APK</a>
+        <a href="#equipe">Equipe</a>
+      </nav>
+
+      <a href="#download" class="btn-primary">Baixar APK Android</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="pill">Porque o seu tempo não dá para parcelar</span>
+        <h1>
+          Descubra quantas <span class="cyan">horas de vida</span> custa cada compra e <span class="emerald">recupere seu dinheiro</span>.
+        </h1>
+        <p class="lead">
+          O <strong>SaveYourTime</strong> é o aplicativo de gestão financeira comportamental que atua antes da compra: traduz preços em horas de trabalho, trava impulsos emocionais e desmascara assinaturas esquecidas no cartão.
+        </p>
+
+        <div class="hero-actions">
+          <a href="./apk/SaveYourTime.apk" download class="btn-primary">Download Gratuito (.APK)</a>
+          <a href="#video" class="btn-secondary">Assistir Vídeo do Produto</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>R$ 3.800/ano</strong>
+            <span>Economia média potencial</span>
+          </div>
+          <div class="stat-item">
+            <strong>48h a 30d</strong>
+            <span>Quarentena anti-impulso</span>
+          </div>
+          <div class="stat-item">
+            <strong>100% CDI</strong>
+            <span>Projeção real Banco Central</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="simulator-card">
+        <h3>Teste Agora: Calculadora Horas de Suor</h3>
+        <p class="sim-sub">Veja em tempo real quantas horas do seu trabalho custa um desejo de compra:</p>
+
+        <div class="form-group">
+          <label for="rendaInput">Sua Renda Mensal Líquida (R$)</label>
+          <input type="number" id="rendaInput" value="3200" min="100" step="100" oninput="calcularHoras()" />
+        </div>
+
+        <div class="form-group">
+          <label for="horasInput">Horas Trabalhadas por Mês</label>
+          <input type="number" id="horasInput" value="160" min="20" max="300" step="10" oninput="calcularHoras()" />
+        </div>
+
+        <div class="form-group">
+          <label for="precoInput">Preço do Item Desejado (R$)</label>
+          <input type="number" id="precoInput" value="600" min="1" step="10" oninput="calcularHoras()" />
+        </div>
+
+        <div class="sim-result">
+          <div class="hours-big" id="resHoras">30,0 horas de suor</div>
+          <div class="days-sub" id="resDias">Equivale a <strong>3,8 dias inteiros</strong> de trabalho (R$ 20,00/hora)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="funcionalidades" class="block">
+    <div class="container">
+      <div class="section-head">
+        <h2>4 Ferramentas Contra o Desperdício Invisível</h2>
+        <p>Desenvolvido com psicologia comportamental e dados oficiais do Banco Central para proteger o seu salário sem planilhas complicadas.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feat-card c-cyan">
+          <span class="feat-tag">Módulo 01</span>
+          <h3>Conversor "Horas de Suor" & Radar 90d</h3>
+          <p>Converte qualquer valor em horas e dias úteis de esforço, calcula seu <em>Financial Health Score</em> e acompanha o histórico de preços dos últimos 90 dias para separar promoções reais de falsos descontos.</p>
+        </div>
+
+        <div class="feat-card c-amber">
+          <span class="feat-tag" style="color: var(--amber);">Módulo 02</span>
+          <h3>Trava Cooldown 48h & Modo Pânico</h3>
+          <p>Coloca compras emocionais em quarentena inteligente, calcula o Risco de Impulso de 0 a 100, identifica gatilhos emocionais (ansiedade, tédio, promoção) e oferece botão antirrecaída de 15 minutos.</p>
+        </div>
+
+        <div class="feat-card c-rose">
+          <span class="feat-tag" style="color: var(--rose);">Módulo 03</span>
+          <h3>Detox de Assinaturas + Simulador CDI</h3>
+          <p>Detecta streamings redundantes, calcula o custo real por uso, abre o link oficial direto de cancelamento e simula quanto o dinheiro economizado rende líquido a 100% do CDI em até 5 anos.</p>
+        </div>
+
+        <div class="feat-card c-emerald">
+          <span class="feat-tag" style="color: var(--emerald);">Módulo 04</span>
+          <h3>Orçamento Visual dos 3 Potes (50/30/20)</h3>
+          <p>Organiza sua renda automaticamente em Sobrevivência (50%), Estilo de Vida (30%) e Futuro (20%), monitorando o <em>Burn Rate</em> diário e simulando o impacto de um gasto antes de passar o cartão.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="video" class="block">
+    <div class="container">
+      <div class="section-head">
+        <h2>Conheça o SaveYourTime em Ação</h2>
+        <p>Assista ao vídeo oficial de apresentação da nossa solução para o Desafio Supernova SEBRAE e StartupSE.</p>
+      </div>
+
+      <div class="video-wrapper">
+        <div class="video-aspect" id="videoContainer">
+          <iframe src="https://www.youtube.com/embed/LXorLPfFsuA" title="SaveYourTime — Vídeo Pitch Oficial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+        <div style="margin-top: 16px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;">
+          <a href="https://youtu.be/LXorLPfFsuA" target="_blank" rel="noopener" class="btn-primary">Abrir Vídeo Pitch no YouTube</a>
+          <a href="https://youtu.be/nVYhWOLDBvA" target="_blank" rel="noopener" class="btn-secondary">Assistir Apresentação Técnica Completa</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" class="block">
+    <div class="container">
+      <div class="download-banner">
+        <div>
+          <h2>Baixe Agora o Aplicativo SaveYourTime</h2>
+          <p>Versão final para Android (<code>.apk</code>) integrada em nuvem, pronta para instalar no seu smartphone e começar a economizar horas de vida hoje mesmo.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px; flex-shrink: 0;">
+          <a href="./apk/SaveYourTime.apk" download class="btn-primary" style="font-size: 17px; padding: 16px 32px;">
+            Baixar SaveYourTime.apk (Android)
+          </a>
+          <a href="https://github.com/vitoriamrfontana/SaveYourTime" target="_blank" rel="noopener" class="btn-secondary" style="text-align: center;">
+            Ver Repositório no GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="equipe" class="block">
+    <div class="container">
+      <div class="section-head">
+        <h2>Equipe de Desenvolvimento — Grupo 4 (UFT)</h2>
+        <p>Projeto desenvolvido na disciplina de Projeto de Sistemas (2026/2) do curso de Ciência da Computação da Universidade Federal do Tocantins, sob orientação do Prof. Dr. Edeilson Milhomem da Silva.</p>
+      </div>
+
+      <div class="team-grid">
+        <div class="member-card">
+          <h4>Vitória Fontana</h4>
+          <span>@vitoriamrfontana</span>
+          <p>Arquitetura MVC, Auth/Supabase, Perfil, Radar 90d & Relatórios</p>
+        </div>
+        <div class="member-card">
+          <h4>Arthur Carvalho</h4>
+          <span>@arthur8409</span>
+          <p>Horas de Suor, Health Score & Gamificação</p>
+        </div>
+        <div class="member-card">
+          <h4>Murillo Fernandes</h4>
+          <span>@murillofnandes</span>
+          <p>Detox de Assinaturas, Redundâncias & API Banco Central</p>
+        </div>
+        <div class="member-card">
+          <h4>Afonso Dglan</h4>
+          <span>@AfonsoDglan</span>
+          <p>Trava Cooldown 48h, Motor Preditivo & Modo Pânico</p>
+        </div>
+        <div class="member-card">
+          <h4>Tiago Veras</h4>
+          <span>@tiagoverasf</span>
+          <p>Orçamento 3 Potes (50/30/20), Burn Rate & Simulador</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p><strong>SaveYourTime</strong> — Ciência da Computação UFT (Câmpus de Palmas) • StartupSE & SEBRAE Tocantins • 2026</p>
+    </div>
+  </footer>
+
+  <script>
+    function calcularHoras() {
+      const renda = parseFloat(document.getElementById("rendaInput").value) || 0;
+      const horasMes = parseFloat(document.getElementById("horasInput").value) || 160;
+      const preco = parseFloat(document.getElementById("precoInput").value) || 0;
+
+      if (renda <= 0 || horasMes <= 0) return;
+      const valorHora = renda / horasMes;
+      const horasSuor = preco / valorHora;
+      const jornadaDia = horasMes / 20;
+      const dias = horasSuor / jornadaDia;
+
+      document.getElementById("resHoras").textContent =
+        horasSuor.toFixed(1).replace(".", ",") + " horas de suor";
+      document.getElementById("resDias").innerHTML =
+        `Equivale a <strong>${dias.toFixed(1).replace(".", ",")} dias úteis</strong> de trabalho (R$ ${valorHora.toFixed(2).replace(".", ",")}/hora)`;
+    }
+
+    calcularHoras();
+  </script>
+</body>
+</html>
